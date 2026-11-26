@@ -22,9 +22,15 @@ tree [djup]	träd, 2 nivåer som standard
 md <namn>	skapa mapp och gå in i den
 z <dir>	hoppa till mapp (zoxide)
 zi	fuzzy-välj mapp (zoxide)
+d	visa senaste mapparna, välj med siffran i listan
 fd <mönster>	hitta filer
 rg <mönster>	sök innehåll
 Ctrl-R / Ctrl-T / Alt-C	fzf: historik / infoga fil / cd till mapp
+
+[Tangentbord]
+!	Ctrl+X, Ctrl+E · redigera kommandoraden i Helix
+!	Ctrl+X, Ctrl+P · parkera raden och få tillbaka den vid nästa prompt
+!	Alt+. · hämta sista argumentet från föregående kommando
 
 [Övrigt]
 glow <fil.md>	rendera markdown i terminalen

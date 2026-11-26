@@ -28,6 +28,12 @@ export EDITOR=hx
 export VISUAL=hx
 export LANG=en_US.UTF-8
 
+# Redigera kommandoraden i EDITOR eller parkera den till nästa prompt.
+autoload -Uz edit-command-line
+zle -N edit-command-line
+bindkey '^X^E' edit-command-line
+bindkey '^X^P' push-line
+
 [[ -f "$HOME/.dir_colors" ]] && eval "$(dircolors -b "$HOME/.dir_colors")"
 
 command -v fzf    &> /dev/null && source <(fzf --zsh)
