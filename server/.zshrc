@@ -36,19 +36,19 @@ export LANG=en_US.UTF-8
 # Behövs: push-line:s standardtangenter når inte zsh (Alt+Q tas av WezTerm, Ctrl+Q kan tas av flödeskontroll).
 bindkey '^X^P' push-line
 
-# Ctrl+W: radera ord. På tom rad stänger två tryck i rad skalet.
-# Föregående buffer sparas så att man inte råkar stänga direkt efter att ha raderat sista ordet.
-backward-kill-word-or-exit() {
-  local had_text=$_bkw_had_text
-  _bkw_had_text=$BUFFER
+# Ctrl+W: radera ett tecken bakåt. På tom rad stänger två tryck i rad skalet.
+# Föregående buffer sparas så att man inte råkar stänga direkt efter att ha raderat sista tecknet.
+backward-delete-char-or-exit() {
+  local had_text=$_bdc_had_text
+  _bdc_had_text=$BUFFER
   if [[ -n $BUFFER ]]; then
-    zle backward-kill-word
-  elif [[ $LASTWIDGET == backward-kill-word-or-exit && -z $had_text ]]; then
+    zle backward-delete-char
+  elif [[ $LASTWIDGET == backward-delete-char-or-exit && -z $had_text ]]; then
     exit
   fi
 }
-zle -N backward-kill-word-or-exit
-bindkey '^W' backward-kill-word-or-exit
+zle -N backward-delete-char-or-exit
+bindkey '^W' backward-delete-char-or-exit
 
 [[ -f "$HOME/.dir_colors" ]] && eval "$(dircolors -b "$HOME/.dir_colors")"
 
