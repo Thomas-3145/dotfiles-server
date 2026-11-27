@@ -34,6 +34,14 @@ Ctrl-R / Ctrl-T / Alt-C	fzf: historik / infoga fil / cd till mapp
 !	Ctrl+W · radera ett tecken bakåt (även i Helix insert) · 2x på tom rad stänger skalet
 !	Ctrl+C · i Helix insert: tillbaka till normal-läge (som Esc)
 
+[Helix: buffrar och splits]
+!	Space f · öppna fil i ny buffer
+!	ga · växla till senaste buffer · gn / gp · nästa / föregående
+!	Space b · lista och sök bland buffrar
+!	:wa · spara alla · :bc · stäng buffer
+!	Space w v / s · ny split bredvid / under
+!	Space w h / l · hoppa till split vänster / höger
+
 [Övrigt]
 glow <fil.md>	rendera markdown i terminalen
 tldr <kommando>	korta exempel
