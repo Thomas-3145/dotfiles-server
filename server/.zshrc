@@ -33,8 +33,8 @@ export LANG=en_US.UTF-8
 # autoload -Uz edit-command-line
 # zle -N edit-command-line
 # bindkey '^X^E' edit-command-line
-# Behövs: push-line:s standardtangenter når inte zsh (Alt+Q tas av WezTerm, Ctrl+Q kan tas av flödeskontroll).
-bindkey '^X^P' push-line
+# Överflödigt: Ctrl+Q kör redan push-line (zsh-standard, oh-my-zsh stänger av flödeskontrollen).
+# bindkey '^X^P' push-line
 
 # Ctrl+W: radera ett tecken bakåt. På tom rad stänger två tryck i rad skalet.
 # Föregående buffer sparas så att man inte råkar stänga direkt efter att ha raderat sista tecknet.
