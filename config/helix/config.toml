@@ -26,6 +26,8 @@ right = "no_op"
 j = { k = "normal_mode" }
 # Match zsh: Ctrl+W deletes one char back instead of a word (normal-mode C-w stays as window menu)
 C-w = "delete_char_backward"
+# Like vim: Ctrl+C leaves insert mode (normal-mode C-c stays as toggle comment)
+C-c = "normal_mode"
 
 [keys.normal.space]
 # Render current markdown file with glow in a WezTerm split

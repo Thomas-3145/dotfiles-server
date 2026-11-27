@@ -32,6 +32,7 @@ Ctrl-R / Ctrl-T / Alt-C	fzf: historik / infoga fil / cd till mapp
 !	Ctrl+Q · parkera raden och få tillbaka den vid nästa prompt
 !	Alt+. · hämta sista argumentet från föregående kommando
 !	Ctrl+W · radera ett tecken bakåt (även i Helix insert) · 2x på tom rad stänger skalet
+!	Ctrl+C · i Helix insert: tillbaka till normal-läge (som Esc)
 
 [Övrigt]
 glow <fil.md>	rendera markdown i terminalen
