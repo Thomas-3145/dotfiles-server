@@ -127,8 +127,8 @@ config.keys = {
   { key = 'j', mods = 'ALT', action = act.SplitPane { direction = 'Down' } },
   { key = 'i', mods = 'ALT', action = act.SplitPane { direction = 'Up' } },
   { key = 'l', mods = 'ALT', action = act.SplitPane { direction = 'Right' } },
-  -- Stäng pane: CTRL+w (obs: skuggar shellens radera-ord — använd ALT+Backspace där)
-  { key = 'w', mods = 'CTRL', action = act.CloseCurrentPane { confirm = true } },
+  -- Stäng pane: ALT+q. CTRL+w lämnas till zsh (radera ord, 2x på tom rad = exit)
+  -- { key = 'w', mods = 'CTRL', action = act.CloseCurrentPane { confirm = true } },
   { key = 'q', mods = 'ALT', action = act.CloseCurrentPane { confirm = true } },
 
   -- Navigera

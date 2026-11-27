@@ -24,3 +24,7 @@ right = "no_op"
 
 [keys.insert]
 j = { k = "normal_mode" }
+
+[keys.normal.space]
+# Render current markdown file with glow in a WezTerm split
+m = ':sh wezterm cli split-pane --right --cwd "%sh{pwd}" -- glow -p "%{buffer_name}"'

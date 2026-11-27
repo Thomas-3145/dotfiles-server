@@ -29,10 +29,26 @@ export VISUAL=hx
 export LANG=en_US.UTF-8
 
 # Redigera kommandoraden i EDITOR eller parkera den till nästa prompt.
-autoload -Uz edit-command-line
-zle -N edit-command-line
-bindkey '^X^E' edit-command-line
+# Överflödigt: oh-my-zsh binder redan ^X^E (lib/key-bindings.zsh).
+# autoload -Uz edit-command-line
+# zle -N edit-command-line
+# bindkey '^X^E' edit-command-line
+# Behövs: push-line:s standardtangenter når inte zsh (Alt+Q tas av WezTerm, Ctrl+Q kan tas av flödeskontroll).
 bindkey '^X^P' push-line
+
+# Ctrl+W: radera ord. På tom rad stänger två tryck i rad skalet.
+# Föregående buffer sparas så att man inte råkar stänga direkt efter att ha raderat sista ordet.
+backward-kill-word-or-exit() {
+  local had_text=$_bkw_had_text
+  _bkw_had_text=$BUFFER
+  if [[ -n $BUFFER ]]; then
+    zle backward-kill-word
+  elif [[ $LASTWIDGET == backward-kill-word-or-exit && -z $had_text ]]; then
+    exit
+  fi
+}
+zle -N backward-kill-word-or-exit
+bindkey '^W' backward-kill-word-or-exit
 
 [[ -f "$HOME/.dir_colors" ]] && eval "$(dircolors -b "$HOME/.dir_colors")"
 
@@ -261,8 +277,10 @@ alias gundo="git undo"                      # kräver git-config alias 'undo'
 # --- 8. Städa efter merge ---
 # gdone <branch>  byt till main + synka + radera mergad branch
 # Är remote-branchen borta ([gone]) räknas den som mergad och raderas med -D,
-# så squash-mergar fungerar. Annars krävs att den ingår i main: git branch -d
-# räcker inte, den jämför mot branchens egen upstream och släpper då igenom allt pushat.
+# så squash-mergar fungerar — men först visas commits som inte finns i main och
+# du får bekräfta, eftersom en lokal commit gjord efter sista pushen annars försvinner.
+# Annars krävs att den ingår i main: git branch -d räcker inte, den jämför mot
+# branchens egen upstream och släpper då igenom allt pushat.
 gdone() {
   local branch="${1:?Användning: gdone <branch>}"
   [[ "$branch" != main && "$branch" != master ]] || {
@@ -273,7 +291,14 @@ gdone() {
   }
   gsync || return 1
   if [[ "$(git for-each-ref --format='%(upstream:track)' "refs/heads/$branch")" == "[gone]" ]]; then
-    git branch -D -- "$branch"   # borta på GitLab = mergad, även vid squash
+    local commits answer
+    commits=$(git log --oneline "HEAD..refs/heads/$branch")
+    if [[ -n "$commits" ]]; then
+      print -r -- "$commits"
+      read -r "answer?$branch är borta på remote. Radera ändå? Commits ovan försvinner om de inte är squash-mergade. [j/N] "
+      [[ "$answer" == [Jj] ]] || { echo "Avbrutet."; return 1; }
+    fi
+    git branch -D -- "$branch"   # borta på remote = mergad, även vid squash
   elif git merge-base --is-ancestor "refs/heads/$branch" HEAD; then
     git branch -d -- "$branch"   # finns kvar på remote men är mergad
   else
