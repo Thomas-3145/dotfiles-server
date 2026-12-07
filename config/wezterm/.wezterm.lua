@@ -3,17 +3,13 @@ local act = wezterm.action
 local config = wezterm.config_builder()
 local home = wezterm.home_dir
 
-config.use_dead_keys = false
-config.use_ime = false
-config.treat_left_ctrlalt_as_altgr = true
-
 -- =========================================================
--- UTSEENDE: ALLT ÄR SVART (HIGH CONTRAST)
+-- UTSEENDE: svart bakgrund, hög kontrast
 -- =========================================================
 config.font_size = 12.0
 config.window_decorations = "RESIZE"
 
--- Din padding (lyfter texten från botten)
+-- Lyfter texten från botten
 config.window_padding = {
   left = 0,
   right = 0,
@@ -21,17 +17,16 @@ config.window_padding = {
   bottom = 27,
 }
 
--- B. Tona ner inaktiva splits (Pane dimming)
+-- Tona ner inaktiva splits
 config.inactive_pane_hsb = {
   saturation = 0.8,
   brightness = 0.8,
 }
 
 -- =========================================================
--- FÄRGER (Matchar din nya VS Code-setup)
+-- FÄRGER
 -- =========================================================
 config.colors = {
-  -- 1. Huvudfönstret (Svart)
   background = '#000000',
   foreground = '#ffffff', -- Kritvit text
 
@@ -43,7 +38,7 @@ config.colors = {
   selection_fg = '#ffffff',
   selection_bg = '#44475a', -- Mörkgrå markering
 
-  -- A. Färger för Quick Select (Ctrl+Shift+Space) och Sök (Ctrl+Shift+F)
+  -- Färger för Quick Select (Ctrl+Shift+Space) och Sök (Ctrl+Shift+F)
   quick_select_label_bg = { Color = '#ff00ff' }, -- Skarp rosa etikett
   quick_select_label_fg = { Color = '#000000' }, -- Svart text på etiketten
   quick_select_match_bg = { Color = '#44475a' }, -- Mörkgrå bakgrund på matchad text
@@ -54,7 +49,7 @@ config.colors = {
   copy_mode_inactive_highlight_bg = { Color = '#44475a' },
   copy_mode_inactive_highlight_fg = { Color = '#ffffff' },
 
-  -- 2. ANSI COLORS (Här är dina skarpa färger)
+  -- ANSI-färger
   ansi = {
     '#444444', -- Black
     '#ff0000', -- Red (REN RÖD)
@@ -77,7 +72,7 @@ config.colors = {
     '#ffffff', -- Bright White
   },
 
-  -- 3. Flik-raden (Din gamla setup)
+  -- Flikraden
   tab_bar = {
     background = '#000000',
 
@@ -100,57 +95,34 @@ config.colors = {
 }
 
 -- =========================================================
--- FUNKTIONER (Hyperlinks, scroll, mouse)
+-- FUNKTIONER
 -- =========================================================
--- 3. Klickbara länkar (Ctrl+Click på URLs)
-config.hyperlink_rules = wezterm.default_hyperlink_rules()
-
--- 4. Scroll history (10000 rader)
-config.scrollback_lines = 10000
+config.scrollback_lines = 50000
 
 -- Quick Select-mönster (CTRL+SHIFT+Space) — DevOps-specifik text
 -- Läggs till WezTerms inbyggda mönster (URL:er, sökvägar, hashar) — inget tappas.
 config.quick_select_patterns = {
-  -- IPv4-adresser (t.ex. 192.168.1.10)
-  '[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}',
+  -- Tidsstämplar, hela på en gång (inbyggda [0-9]{4,} tar annars bara året)
+  -- ISO/loggar: 2026-12-07T20:35:52.589Z, 2026-12-07 20:35:52,123
+  '[0-9]{4}-[0-9]{2}-[0-9]{2}[T ][0-9]{2}:[0-9]{2}:[0-9]{2}(?:[.,][0-9]+)?(?:Z|[+-][0-9]{2}:?[0-9]{2})?',
+  -- journalctl/syslog: Dec 07 20:35:52
+  '[A-Za-z]{3} [ 0-9]?[0-9] [0-9]{2}:[0-9]{2}:[0-9]{2}',
+
+  -- systemd-enheter (nginx.service, daily-update.timer) — för journalctl -u
+  '[A-Za-z0-9@._-]+\\.(?:service|timer|socket|mount|target|path|slice)',
+
+  -- IP:port (10.0.0.5:8443). Inbyggda mönster tar redan IP, UUID, URL, sökväg och hash.
+  '[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}:[0-9]{1,5}',
 
   -- Kubernetes Pod-namn (t.ex. frontend-app-8594b9588d-x9q2z)
   '[a-z0-9-]+-[a-z0-9]{8,10}-[a-z0-9]{5}',
-
-  -- UUIDs (vanligt i transaktions-/systemloggar)
-  '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}',
 
   -- MAC-adresser
   '[0-9a-fA-F]{2}:[0-9a-fA-F]{2}:[0-9a-fA-F]{2}:[0-9a-fA-F]{2}:[0-9a-fA-F]{2}:[0-9a-fA-F]{2}',
 }
 
--- 5. Mouse bindings (triple-click = markera rad)
-config.mouse_bindings = {
-  {
-    event = { Down = { streak = 3, button = 'Left' } },
-    action = act.SelectTextAtMouseCursor 'Line',
-  },
-}
-
--- Auto-reload av config
-config.automatically_reload_config = true
-
 -- =========================================================
--- TANGENTBORD (AltGr-fix för svensk layout + SSH/jump server)
--- =========================================================
--- AltGr ska ge tecknet ({[]}\|@ osv), inte Alt+tangent
-config.send_composed_key_when_right_alt_is_pressed = true
-config.send_composed_key_when_left_alt_is_pressed = false
-
--- Stäng av utökade tangentbordsprotokoll som fjärrsidan ofta inte förstår
-config.enable_csi_u_key_encoding = false
-config.enable_kitty_keyboard = false
-
--- Felsökning: avkommentera, tryck CTRL+SHIFT+L och tryck en tangent för att se raw-koden
--- config.debug_key_events = true
-
--- =========================================================
--- KNAPPAR (Mina egna inställningar)
+-- KNAPPAR
 -- =========================================================
 config.keys = {
   -- Splitta fönster (vim-riktning: h/j/i/l = vänster/ner/upp/höger)
@@ -159,7 +131,7 @@ config.keys = {
   { key = 'i', mods = 'ALT', action = act.SplitPane { direction = 'Up' } },
   { key = 'l', mods = 'ALT', action = act.SplitPane { direction = 'Right' } },
 
-  -- Stäng pane: ALT+q. CTRL+w lämnas till zsh (radera ord, 2x på tom rad = exit)
+  -- Stäng pane: ALT+q. CTRL+w lämnas till zsh (radera tecken, 2x på tom rad = exit)
   { key = 'q', mods = 'ALT', action = act.CloseCurrentPane { confirm = true } },
 
   -- Navigera
@@ -175,18 +147,14 @@ config.keys = {
   { key = 'Tab', mods = 'CTRL', action = act.ActivateTabRelative(1) },
   { key = 'Tab', mods = 'CTRL|SHIFT', action = act.ActivateTabRelative(-1) },
 
-  -- 6. Resize panes (CTRL+SHIFT+Arrows)
+  -- Resize panes (CTRL+SHIFT+Arrows)
   { key = 'LeftArrow', mods = 'CTRL|SHIFT', action = act.AdjustPaneSize { 'Left', 5 } },
   { key = 'RightArrow', mods = 'CTRL|SHIFT', action = act.AdjustPaneSize { 'Right', 5 } },
   { key = 'UpArrow', mods = 'CTRL|SHIFT', action = act.AdjustPaneSize { 'Up', 5 } },
   { key = 'DownArrow', mods = 'CTRL|SHIFT', action = act.AdjustPaneSize { 'Down', 5 } },
 
-  -- 7. Zoom toggle (fullscreen en pane)
+  -- Zoom toggle (fullscreen en pane)
   { key = 'z', mods = 'ALT', action = act.TogglePaneZoomState },
-
-  -- 8. Copy/Paste (explicit)
-  { key = 'c', mods = 'CTRL|SHIFT', action = act.CopyTo 'Clipboard' },
-  { key = 'v', mods = 'CTRL|SHIFT', action = act.PasteFrom 'Clipboard' },
 
   -- Rensa skärm + historik
   { key = 'k', mods = 'CTRL|SHIFT', action = act.ClearScrollback 'ScrollbackAndViewport' },
@@ -194,7 +162,7 @@ config.keys = {
   -- Öppna sök
   { key = 'f', mods = 'CTRL|SHIFT', action = act.Search { CaseInSensitiveString = '' } },
 
-  -- B. Workspaces (Projektväxlare)
+  -- Workspaces (projektväxlare)
   {
     key = 'w',
     mods = 'ALT',
@@ -217,23 +185,41 @@ config.keys = {
       end),
     },
   },
-
-  -- 9. TUI-genvägar i ny tab
-  { key = 'g', mods = 'ALT', action = act.SpawnCommandInNewTab { args = { 'lazygit' } } },
-  { key = 'k', mods = 'ALT', action = act.SpawnCommandInNewTab { args = { home .. '/.local/bin/k9s' } } },
-  { key = 's', mods = 'ALT', action = act.SpawnCommandInNewTab { args = { home .. '/.local/bin/lazysql' } } },
-  { key = 'd', mods = 'ALT', action = act.SpawnCommandInNewTab { args = { home .. '/.local/bin/lazydocker' } } },
 }
 
--- Fixar så att AltGr inte hoppar till vänster på JUMP.
+-- TUI-genvägar i ny tab — bara hemma: jobbdatorn har varken lazy-stacken eller k8s
+if wezterm.hostname() == 'fedora' then
+  for _, k in ipairs {
+    { key = 'g', mods = 'ALT', action = act.SpawnCommandInNewTab { args = { 'lazygit' } } },
+    { key = 'k', mods = 'ALT', action = act.SpawnCommandInNewTab { args = { home .. '/.local/bin/k9s' } } },
+    { key = 's', mods = 'ALT', action = act.SpawnCommandInNewTab { args = { home .. '/.local/bin/lazysql' } } },
+    { key = 'd', mods = 'ALT', action = act.SpawnCommandInNewTab { args = { home .. '/.local/bin/lazydocker' } } },
+  } do
+    table.insert(config.keys, k)
+  end
+end
+
+-- =========================================================
+-- TANGENTBORD: AltGr-fix för JUMP (svensk layout). Gäller inte hemdatorn.
+-- =========================================================
+-- AltGr ska ge tecknet ({[]}\|@ osv), inte Alt+tangent eller hopp till vänster.
+-- Felsökning: sätt config.debug_key_events = true, tryck CTRL+SHIFT+L och en tangent för raw-koden.
 -- Raw 113 är vänsterpilen på en vanlig Linux-tangentbordslayout, så bindningen hålls borta härifrån.
 -- shortcut: undantar bara hemdatorn via värdnamn, byt till rätt raw-kod om debug_key_events visar AltGr på JUMP
 if wezterm.hostname() ~= 'fedora' then
+  config.use_dead_keys = false
+  config.use_ime = false
+  config.treat_left_ctrlalt_as_altgr = true
+  config.send_composed_key_when_right_alt_is_pressed = true
+  config.send_composed_key_when_left_alt_is_pressed = false
+  -- Utökade tangentbordsprotokoll som fjärrsidan ofta inte förstår
+  config.enable_csi_u_key_encoding = false
+  config.enable_kitty_keyboard = false
   table.insert(config.keys, { key = 'raw:113', action = act.Nop })
 end
 
 -- =========================================================
--- A. STATUSRAD UPPE TILL HÖGER (SSH-varning + Workspace + Klocka)
+-- STATUSRAD UPPE TILL HÖGER (SSH-varning + Workspace + Klocka)
 -- =========================================================
 wezterm.on('update-status', function(window, pane)
   local workspace = window:active_workspace()
@@ -282,8 +268,8 @@ wezterm.on('format-tab-title', function(tab, tabs, panes, config, hover, max_wid
     return '🔀 ' .. index .. ': lazygit'
   end
 
-  -- Om vim/nvim körs
-  if title:match('n?vim') then
+  -- Om Helix körs (oh-my-zsh sätter titeln till kommandot, t.ex. "hx fil.md")
+  if title:match('^hx') then
     return '📝 ' .. index .. ': ' .. title
   end
 

@@ -8,6 +8,10 @@ bufferline = "multiple"
 [editor.soft-wrap]
 enable = true
 
+# Show dotfiles (.zshrc, .github/ …) in Space f; .git and gitignored files stay hidden
+[editor.file-picker]
+hidden = false
+
 [editor.indent-guides]
 render = true
 

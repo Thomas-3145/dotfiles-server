@@ -16,6 +16,17 @@ gdone <branch>	städa efter merge (main + pull + radera branch)
 gundo	ångra senaste commit (behåller ändringar)
 git lg	historikgraf över alla branches
 
+[Ansible]
+a <mönster> -m <modul>	ansible (ad-hoc)
+aplaybook <fil>	ansible-playbook
+ainv --graph	ansible-inventory
+aval <cmd> <fil>	ansible-vault (encrypt / decrypt / edit / view)
+adoc <modul>	ansible-doc
+agal	ansible-galaxy
+aconf	ansible-config
+aver	visa ansible-version
+arinit <namn>	skapa en ny roll (ansible-galaxy init)
+
 [Filer & navigering]
 ll / la	eza-lista (la = med dolda), visar git-status
 tree [djup]	träd, 2 nivåer som standard
@@ -32,7 +43,13 @@ Ctrl-R / Ctrl-T / Alt-C	fzf: historik / infoga fil / cd till mapp
 !	Ctrl+Q · parkera raden och få tillbaka den vid nästa prompt
 !	Alt+. · hämta sista argumentet från föregående kommando
 !	Ctrl+W · radera ett tecken bakåt (även i Helix insert) · 2x på tom rad stänger skalet
-!	Ctrl+C · i Helix insert: tillbaka till normal-läge (som Esc)
+
+[Helix: egna tangenter]
+!	Ctrl+C · i insert: tillbaka till normal-läge (som Esc)
+!	jk (snabbt i insert) · tillbaka till normal-läge
+!	Space m · förhandsvisa markdown med glow i split till höger (kräver WezTerm)
+!	Piltangenter avstängda i normal-läge · använd h j k l
+!	Space f visar dolda filer (.git och gitignorerat döljs)
 
 [Helix: buffrar och splits]
 !	Space f · öppna fil i ny buffer
@@ -42,8 +59,21 @@ Ctrl-R / Ctrl-T / Alt-C	fzf: historik / infoga fil / cd till mapp
 !	Space w v / s · ny split bredvid / under
 !	Space w h / l · hoppa till split vänster / höger
 
+[WezTerm]
+!	Super+t · starta WezTerm (GNOME)
+!	Alt+h / j / i / l · ny split vänster / ner / upp / höger
+!	Alt+pilar · byt split · Alt+z · zooma split · Alt+q · stäng split
+!	Ctrl+Shift+pilar · ändra storlek på split
+!	Ctrl+t · ny flik · Ctrl+←/→ eller Ctrl+Tab · byt flik
+!	Alt+w · välj workspace · Alt+Shift+W · nytt workspace
+!	Ctrl+Shift+F · sök · Ctrl+Shift+K · rensa skärm + historik
+!	Ctrl+Shift+Space · quick select: skriv etiketten = kopiera · STOR etikett = kopiera + klistra in
+!	Ctrl+Shift+X · copy mode (vim): hjkl w b e 0 $ g G · Ctrl+u/d halv sida
+!	  i copy mode: v tecken · V rad · Ctrl+v block · y kopiera · Esc/q avbryt
+
 [Övrigt]
 glow <fil.md>	rendera markdown i terminalen
 tldr <kommando>	korta exempel
 yq / jq	YAML / JSON
 reload	ladda om .zshrc
+google <sök>	sök i webbläsaren · även ddg, github, stackoverflow, pypi, wikipedia, youtube

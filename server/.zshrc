@@ -1,5 +1,5 @@
 # .zshrc för jobbservern — avskalad kopia av zsh/.zshrc utan hemlabb, docker,
-# k8s, anteckningar och moduler. Pushas med server/push.sh, länkas av server/install.sh.
+# k8s, anteckningar och moduler. Publiceras med server/publish.sh, länkas av server/install.sh.
 # Ändrar du en funktion som finns i båda: uppdatera båda (de delar inte kod med flit,
 # så att hemlabbsfiler aldrig behöver ligga på servern).
 
@@ -16,7 +16,10 @@ zstyle ':completion:*' use-cache on
 zstyle ':completion:*' cache-path ~/.zsh/cache
 
 # Ingen ssh-agent-plugin här: på servern används agent forwarding från din dator.
-plugins=(git web-search ansible zsh-syntax-highlighting)
+# you-should-use: påminner när du skriver ut ett kommando du har ett alias för.
+# cat/top/nano är medvetna utbyten (bat/btop/micro) — att skriva `bat` ska inte ge tjat.
+YSU_IGNORED_ALIASES=(cat top nano)
+plugins=(git web-search ansible you-should-use zsh-syntax-highlighting)
 source $ZSH/oh-my-zsh.sh
 
 # =========================================================
@@ -28,13 +31,7 @@ export EDITOR=hx
 export VISUAL=hx
 export LANG=en_US.UTF-8
 
-# Redigera kommandoraden i EDITOR eller parkera den till nästa prompt.
-# Överflödigt: oh-my-zsh binder redan ^X^E (lib/key-bindings.zsh).
-# autoload -Uz edit-command-line
-# zle -N edit-command-line
-# bindkey '^X^E' edit-command-line
-# Överflödigt: Ctrl+Q kör redan push-line (zsh-standard, oh-my-zsh stänger av flödeskontrollen).
-# bindkey '^X^P' push-line
+# Ctrl+X Ctrl+E (redigera i $EDITOR) och Ctrl+Q (push-line) kommer redan från oh-my-zsh/zsh.
 
 # Ctrl+W: radera ett tecken bakåt. På tom rad stänger två tryck i rad skalet.
 # Föregående buffer sparas så att man inte råkar stänga direkt efter att ha raderat sista tecknet.

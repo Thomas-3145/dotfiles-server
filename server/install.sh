@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # server/install.sh — sätter upp terminalmiljön på en Ubuntu/Debian-server (x86_64).
-# Körs PÅ servern efter server/push.sh:   ~/.dotfiles/server/install.sh
+# Körs PÅ servern efter server/publish.sh + git clone/pull:   ~/.dotfiles/server/install.sh
 # Idempotent: säkert att köra om. Befintliga filer flyttas till *.bak-<datum>.
 set -euo pipefail
 
@@ -47,6 +47,8 @@ fi
 custom="$HOME/.oh-my-zsh/custom"
 [[ -d "$custom/plugins/zsh-syntax-highlighting" ]] \
     || git clone -q --depth 1 https://github.com/zsh-users/zsh-syntax-highlighting.git "$custom/plugins/zsh-syntax-highlighting"
+[[ -d "$custom/plugins/you-should-use" ]] \
+    || git clone -q --depth 1 https://github.com/MichaelAquilina/zsh-you-should-use.git "$custom/plugins/you-should-use"
 [[ -d "$custom/themes/dracula" ]] \
     || git clone -q --depth 1 https://github.com/dracula/zsh.git "$custom/themes/dracula"
 ln -sfn "$custom/themes/dracula/dracula.zsh-theme" "$custom/themes/dracula.zsh-theme"
