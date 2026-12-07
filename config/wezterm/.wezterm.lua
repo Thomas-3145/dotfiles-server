@@ -109,6 +109,7 @@ config.hyperlink_rules = wezterm.default_hyperlink_rules()
 config.scrollback_lines = 10000
 
 -- Quick Select-mönster (CTRL+SHIFT+Space) — DevOps-specifik text
+-- Läggs till WezTerms inbyggda mönster (URL:er, sökvägar, hashar) — inget tappas.
 config.quick_select_patterns = {
   -- IPv4-adresser (t.ex. 192.168.1.10)
   '[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}',
@@ -137,12 +138,16 @@ config.automatically_reload_config = true
 -- =========================================================
 -- TANGENTBORD (AltGr-fix för svensk layout + SSH/jump server)
 -- =========================================================
+-- AltGr ska ge tecknet ({[]}\|@ osv), inte Alt+tangent
 config.send_composed_key_when_right_alt_is_pressed = true
 config.send_composed_key_when_left_alt_is_pressed = false
 
+-- Stäng av utökade tangentbordsprotokoll som fjärrsidan ofta inte förstår
 config.enable_csi_u_key_encoding = false
 config.enable_kitty_keyboard = false
-config.allow_win32_input_mode = false
+
+-- Felsökning: avkommentera, tryck CTRL+SHIFT+L och tryck en tangent för att se raw-koden
+-- config.debug_key_events = true
 
 -- =========================================================
 -- KNAPPAR (Mina egna inställningar)
@@ -154,7 +159,7 @@ config.keys = {
   { key = 'i', mods = 'ALT', action = act.SplitPane { direction = 'Up' } },
   { key = 'l', mods = 'ALT', action = act.SplitPane { direction = 'Right' } },
 
-  -- Stäng pane: ALT+q
+  -- Stäng pane: ALT+q. CTRL+w lämnas till zsh (radera ord, 2x på tom rad = exit)
   { key = 'q', mods = 'ALT', action = act.CloseCurrentPane { confirm = true } },
 
   -- Navigera
@@ -163,7 +168,7 @@ config.keys = {
   { key = 'UpArrow', mods = 'ALT', action = act.ActivatePaneDirection 'Up' },
   { key = 'DownArrow', mods = 'ALT', action = act.ActivatePaneDirection 'Down' },
 
-  -- Flikar
+  -- Flikar (obs: CTRL+pilar skuggar ord-hopp på kommandoraden — använd ALT+b/f där)
   { key = 't', mods = 'CTRL', action = act.SpawnTab 'CurrentPaneDomain' },
   { key = 'RightArrow', mods = 'CTRL', action = act.ActivateTabRelative(1) },
   { key = 'LeftArrow', mods = 'CTRL', action = act.ActivateTabRelative(-1) },
@@ -205,7 +210,8 @@ config.keys = {
         { Text = 'Namn på nytt Workspace: ' },
       },
       action = wezterm.action_callback(function(window, pane, line)
-        if line then
+        -- nil = Esc; tom rad ska inte skapa en namnlös workspace
+        if line and line ~= '' then
           window:perform_action(act.SwitchToWorkspace { name = line }, pane)
         end
       end),
@@ -217,10 +223,14 @@ config.keys = {
   { key = 'k', mods = 'ALT', action = act.SpawnCommandInNewTab { args = { home .. '/.local/bin/k9s' } } },
   { key = 's', mods = 'ALT', action = act.SpawnCommandInNewTab { args = { home .. '/.local/bin/lazysql' } } },
   { key = 'd', mods = 'ALT', action = act.SpawnCommandInNewTab { args = { home .. '/.local/bin/lazydocker' } } },
-
-  -- Fixar så att inte alt gr hoppar till vänster på JUMP
-  { key = 'raw:113', action = wezterm.action.Nop },
 }
+
+-- Fixar så att AltGr inte hoppar till vänster på JUMP.
+-- Raw 113 är vänsterpilen på en vanlig Linux-tangentbordslayout, så bindningen hålls borta härifrån.
+-- shortcut: undantar bara hemdatorn via värdnamn, byt till rätt raw-kod om debug_key_events visar AltGr på JUMP
+if wezterm.hostname() ~= 'fedora' then
+  table.insert(config.keys, { key = 'raw:113', action = act.Nop })
+end
 
 -- =========================================================
 -- A. STATUSRAD UPPE TILL HÖGER (SSH-varning + Workspace + Klocka)
@@ -228,13 +238,13 @@ config.keys = {
 wezterm.on('update-status', function(window, pane)
   local workspace = window:active_workspace()
   local time = wezterm.strftime('%H:%M')
-  local title = pane:get_title() or ''
   local proc = pane:get_foreground_process_name() or ''
 
   local elements = {}
 
-  -- Röd varningsbricka om rutan är en aktiv SSH-session
-  if proc:match('ssh') or title:match('^(%w+@[%w%.%-]+):') then
+  -- Röd varningsbricka om rutan är en aktiv SSH-session.
+  -- Bara processen räknas: oh-my-zsh sätter titeln user@host:dir även lokalt.
+  if proc:match('ssh') then
     table.insert(elements, { Background = { Color = '#ff0000' } })
     table.insert(elements, { Foreground = { Color = '#ffffff' } })
     table.insert(elements, { Attribute = { Intensity = 'Bold' } })
@@ -262,8 +272,8 @@ wezterm.on('format-tab-title', function(tab, tabs, panes, config, hover, max_wid
   local title = pane.title
   local index = tab.tab_index + 1
 
-  -- Om det är en SSH session
-  if title:match('^(%w+@[%w%.%-]+):') then
+  -- Om det är en SSH session (processen, inte titeln, se update-status)
+  if (pane.foreground_process_name or ''):match('ssh') then
     return '🌐 ' .. title
   end
 
@@ -290,6 +300,11 @@ wezterm.on('format-tab-title', function(tab, tabs, panes, config, hover, max_wid
   -- Om docker / lazydocker körs
   if title:match('docker') then
     return '🐳 ' .. index .. ': ' .. title
+  end
+
+  -- Om du läser loggar (tail, journalctl)
+  if title:match('tail') or title:match('journalctl') then
+    return '📄 ' .. index .. ': loggar'
   end
 
   -- Standard för vanlig terminal
