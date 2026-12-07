@@ -77,6 +77,17 @@ rg <mönster>	sök innehåll
 !	Ctrl+Shift+X · copy mode (vim): hjkl w b e 0 $ g G · Ctrl+u/d halv sida
 !	  i copy mode: v tecken · V rad · Ctrl+v block · y kopiera · Esc/q avbryt
 
+[zsh-knep]
+!	^fel^rätt · kör om förra kommandot med fel bytt mot rätt (visas först, Enter kör)
+!	sudo !! · kör om förra kommandot med sudo (visas först, Enter kör)
+!	*(om[1]) · nyaste filen: tail -f *.log(om[1]) · äldsta: *(Om[1])
+
+[Loggar: lnav]
+lnav <fil|mapp>	läs loggar med färg; en mapp slås ihop och sorteras på tid
+!	kommando | lnav · t.ex. journalctl -u nginx | lnav
+!	i lnav: e / E nästa / förra error · w / W warning · / sök · n / N nästa träff
+!	i lnav: :filter-in <text> · :filter-out <text> · i histogram · q avsluta
+
 [Övrigt]
 glow <fil.md>	rendera markdown i terminalen
 tldr <kommando>	korta exempel

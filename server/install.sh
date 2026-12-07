@@ -13,7 +13,7 @@ OPT="$HOME/.local/opt"
 echo "== apt-paket =="
 sudo apt-get update -q
 sudo apt-get install -y -q zsh git curl xz-utils ripgrep fd-find bat direnv jq tldr tree zoxide \
-    command-not-found wl-clipboard xclip   # cnf + urklipp för copybuffer/copypath
+    command-not-found wl-clipboard xclip lnav   # cnf, urklipp för copybuffer/copypath, loggläsare
 
 # Debian/Ubuntu döper om bat och fd p.g.a. namnkrockar — ge dem riktiga namn.
 mkdir -p "$BIN" "$OPT"
