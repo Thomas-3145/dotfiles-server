@@ -3,6 +3,10 @@ local act = wezterm.action
 local config = wezterm.config_builder()
 local home = wezterm.home_dir
 
+config.use_dead_keys = false
+config.use_ime = false
+config.treat_left_ctrlalt_as_altgr = true
+
 -- =========================================================
 -- UTSEENDE: ALLT ÄR SVART (HIGH CONTRAST)
 -- =========================================================
@@ -119,6 +123,23 @@ config.mouse_bindings = {
 config.automatically_reload_config = true
 
 -- =========================================================
+-- TANGENTBORD (AltGr-fix för svensk layout + SSH/jump server)
+-- =========================================================
+-- AltGr ska ge tecknet ({[]}\|@ osv), inte Alt+tangent
+config.send_composed_key_when_right_alt_is_pressed = true
+config.send_composed_key_when_left_alt_is_pressed = false
+
+-- Stäng av utökade tangentbordsprotokoll som fjärrsidan ofta inte förstår
+config.enable_csi_u_key_encoding = false
+config.enable_kitty_keyboard = false
+
+-- Windows: AltGr = Ctrl+Alt, win32 input mode ställer ofta till det (ofarlig på Linux/macOS)
+config.allow_win32_input_mode = false
+
+-- Felsökning: avkommentera, tryck CTRL+SHIFT+L och tryck AltGr för att se tangenthändelserna
+-- config.debug_key_events = true
+
+-- =========================================================
 -- KNAPPAR (Mina egna inställningar)
 -- =========================================================
 config.keys = {
@@ -156,7 +177,6 @@ config.keys = {
   -- 8. Copy/Paste (explicit)
   { key = 'c', mods = 'CTRL|SHIFT', action = act.CopyTo 'Clipboard' },
   { key = 'v', mods = 'CTRL|SHIFT', action = act.PasteFrom 'Clipboard' },
-
   -- Rensa skärm + historik (guld innan en ny playbook-körning)
   { key = 'k', mods = 'CTRL|SHIFT', action = act.ClearScrollback 'ScrollbackAndViewport' },
 
@@ -168,6 +188,10 @@ config.keys = {
   { key = 'k', mods = 'ALT', action = act.SpawnCommandInNewTab { args = { home .. '/.local/bin/k9s' } } },
   { key = 's', mods = 'ALT', action = act.SpawnCommandInNewTab { args = { home .. '/.local/bin/lazysql' } } },
   { key = 'd', mods = 'ALT', action = act.SpawnCommandInNewTab { args = { home .. '/.local/bin/lazydocker' } } },
+
+  -- Fixar så att inte alt gr hoppar till vänster på JUMP
+  { key = 'raw:113', action = wezterm.action.Nop},
+
 }
 
 -- =========================================================
@@ -212,4 +236,3 @@ wezterm.on('format-tab-title', function(tab, tabs, panes, config, hover, max_wid
 end)
 
 return config
-
