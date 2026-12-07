@@ -10,10 +10,6 @@ config.treat_left_ctrlalt_as_altgr = true
 -- =========================================================
 -- UTSEENDE: ALLT ÄR SVART (HIGH CONTRAST)
 -- =========================================================
-
--- Vi tar bort färdigt tema för att kunna köra dina skarpa färger
--- config.color_scheme = 'Dracula'
-
 config.font_size = 12.0
 config.window_decorations = "RESIZE"
 
@@ -23,6 +19,12 @@ config.window_padding = {
   right = 0,
   top = 0,
   bottom = 27,
+}
+
+-- B. Tona ner inaktiva splits (Pane dimming)
+config.inactive_pane_hsb = {
+  saturation = 0.8,
+  brightness = 0.8,
 }
 
 -- =========================================================
@@ -40,6 +42,17 @@ config.colors = {
 
   selection_fg = '#ffffff',
   selection_bg = '#44475a', -- Mörkgrå markering
+
+  -- A. Färger för Quick Select (Ctrl+Shift+Space) och Sök (Ctrl+Shift+F)
+  quick_select_label_bg = { Color = '#ff00ff' }, -- Skarp rosa etikett
+  quick_select_label_fg = { Color = '#000000' }, -- Svart text på etiketten
+  quick_select_match_bg = { Color = '#44475a' }, -- Mörkgrå bakgrund på matchad text
+  quick_select_match_fg = { Color = '#00ffff' }, -- Cyan text på matchad text
+
+  copy_mode_active_highlight_bg = { Color = '#00ff00' }, -- Giftgrön aktiv markering
+  copy_mode_active_highlight_fg = { Color = '#000000' },
+  copy_mode_inactive_highlight_bg = { Color = '#44475a' },
+  copy_mode_inactive_highlight_fg = { Color = '#ffffff' },
 
   -- 2. ANSI COLORS (Här är dina skarpa färger)
   ansi = {
@@ -96,7 +109,6 @@ config.hyperlink_rules = wezterm.default_hyperlink_rules()
 config.scrollback_lines = 10000
 
 -- Quick Select-mönster (CTRL+SHIFT+Space) — DevOps-specifik text
--- Läggs till WezTerms inbyggda mönster (URL:er, sökvägar, hashar) — inget tappas.
 config.quick_select_patterns = {
   -- IPv4-adresser (t.ex. 192.168.1.10)
   '[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}',
@@ -125,19 +137,12 @@ config.automatically_reload_config = true
 -- =========================================================
 -- TANGENTBORD (AltGr-fix för svensk layout + SSH/jump server)
 -- =========================================================
--- AltGr ska ge tecknet ({[]}\|@ osv), inte Alt+tangent
 config.send_composed_key_when_right_alt_is_pressed = true
 config.send_composed_key_when_left_alt_is_pressed = false
 
--- Stäng av utökade tangentbordsprotokoll som fjärrsidan ofta inte förstår
 config.enable_csi_u_key_encoding = false
 config.enable_kitty_keyboard = false
-
--- Windows: AltGr = Ctrl+Alt, win32 input mode ställer ofta till det (ofarlig på Linux/macOS)
 config.allow_win32_input_mode = false
-
--- Felsökning: avkommentera, tryck CTRL+SHIFT+L och tryck AltGr för att se tangenthändelserna
--- config.debug_key_events = true
 
 -- =========================================================
 -- KNAPPAR (Mina egna inställningar)
@@ -148,8 +153,8 @@ config.keys = {
   { key = 'j', mods = 'ALT', action = act.SplitPane { direction = 'Down' } },
   { key = 'i', mods = 'ALT', action = act.SplitPane { direction = 'Up' } },
   { key = 'l', mods = 'ALT', action = act.SplitPane { direction = 'Right' } },
-  -- Stäng pane: ALT+q. CTRL+w lämnas till zsh (radera ord, 2x på tom rad = exit)
-  -- { key = 'w', mods = 'CTRL', action = act.CloseCurrentPane { confirm = true } },
+
+  -- Stäng pane: ALT+q
   { key = 'q', mods = 'ALT', action = act.CloseCurrentPane { confirm = true } },
 
   -- Navigera
@@ -158,14 +163,14 @@ config.keys = {
   { key = 'UpArrow', mods = 'ALT', action = act.ActivatePaneDirection 'Up' },
   { key = 'DownArrow', mods = 'ALT', action = act.ActivatePaneDirection 'Down' },
 
-  -- Flikar (obs: CTRL+pilar skuggar ord-hopp på kommandoraden — använd ALT+b/f där)
+  -- Flikar
   { key = 't', mods = 'CTRL', action = act.SpawnTab 'CurrentPaneDomain' },
   { key = 'RightArrow', mods = 'CTRL', action = act.ActivateTabRelative(1) },
   { key = 'LeftArrow', mods = 'CTRL', action = act.ActivateTabRelative(-1) },
   { key = 'Tab', mods = 'CTRL', action = act.ActivateTabRelative(1) },
   { key = 'Tab', mods = 'CTRL|SHIFT', action = act.ActivateTabRelative(-1) },
 
-  -- 6. Resize panes (CTRL+SHIFT+Arrows - intuitivt!)
+  -- 6. Resize panes (CTRL+SHIFT+Arrows)
   { key = 'LeftArrow', mods = 'CTRL|SHIFT', action = act.AdjustPaneSize { 'Left', 5 } },
   { key = 'RightArrow', mods = 'CTRL|SHIFT', action = act.AdjustPaneSize { 'Right', 5 } },
   { key = 'UpArrow', mods = 'CTRL|SHIFT', action = act.AdjustPaneSize { 'Up', 5 } },
@@ -177,11 +182,35 @@ config.keys = {
   -- 8. Copy/Paste (explicit)
   { key = 'c', mods = 'CTRL|SHIFT', action = act.CopyTo 'Clipboard' },
   { key = 'v', mods = 'CTRL|SHIFT', action = act.PasteFrom 'Clipboard' },
-  -- Rensa skärm + historik (guld innan en ny playbook-körning)
+
+  -- Rensa skärm + historik
   { key = 'k', mods = 'CTRL|SHIFT', action = act.ClearScrollback 'ScrollbackAndViewport' },
 
-  -- Öppna sök (snabbt hitta ERROR/Exception i loggar)
+  -- Öppna sök
   { key = 'f', mods = 'CTRL|SHIFT', action = act.Search { CaseInSensitiveString = '' } },
+
+  -- B. Workspaces (Projektväxlare)
+  {
+    key = 'w',
+    mods = 'ALT',
+    action = act.ShowLauncherArgs { flags = 'FUZZY|WORKSPACES' },
+  },
+  {
+    key = 'W',
+    mods = 'ALT|SHIFT',
+    action = act.PromptInputLine {
+      description = wezterm.format {
+        { Attribute = { Intensity = 'Bold' } },
+        { Foreground = { Color = '#bd93f9' } },
+        { Text = 'Namn på nytt Workspace: ' },
+      },
+      action = wezterm.action_callback(function(window, pane, line)
+        if line then
+          window:perform_action(act.SwitchToWorkspace { name = line }, pane)
+        end
+      end),
+    },
+  },
 
   -- 9. TUI-genvägar i ny tab
   { key = 'g', mods = 'ALT', action = act.SpawnCommandInNewTab { args = { 'lazygit' } } },
@@ -190,9 +219,40 @@ config.keys = {
   { key = 'd', mods = 'ALT', action = act.SpawnCommandInNewTab { args = { home .. '/.local/bin/lazydocker' } } },
 
   -- Fixar så att inte alt gr hoppar till vänster på JUMP
-  { key = 'raw:113', action = wezterm.action.Nop},
-
+  { key = 'raw:113', action = wezterm.action.Nop },
 }
+
+-- =========================================================
+-- A. STATUSRAD UPPE TILL HÖGER (SSH-varning + Workspace + Klocka)
+-- =========================================================
+wezterm.on('update-status', function(window, pane)
+  local workspace = window:active_workspace()
+  local time = wezterm.strftime('%H:%M')
+  local title = pane:get_title() or ''
+  local proc = pane:get_foreground_process_name() or ''
+
+  local elements = {}
+
+  -- Röd varningsbricka om rutan är en aktiv SSH-session
+  if proc:match('ssh') or title:match('^(%w+@[%w%.%-]+):') then
+    table.insert(elements, { Background = { Color = '#ff0000' } })
+    table.insert(elements, { Foreground = { Color = '#ffffff' } })
+    table.insert(elements, { Attribute = { Intensity = 'Bold' } })
+    table.insert(elements, { Text = ' ⚠️ SSH ' })
+    table.insert(elements, 'ResetAttributes')
+    table.insert(elements, { Background = { Color = '#000000' } })
+  end
+
+  -- Workspace (Dracula-lila)
+  table.insert(elements, { Foreground = { Color = '#bd93f9' } })
+  table.insert(elements, { Text = ' 🗂 ' .. workspace .. '  ' })
+
+  -- Klocka (Dracula-grön)
+  table.insert(elements, { Foreground = { Color = '#50fa7b' } })
+  table.insert(elements, { Text = '🕒 ' .. time .. ' ' })
+
+  window:set_right_status(wezterm.format(elements))
+end)
 
 -- =========================================================
 -- SMARTA TAB-TITLAR (med emojis baserat på vad som körs)
@@ -200,39 +260,41 @@ config.keys = {
 wezterm.on('format-tab-title', function(tab, tabs, panes, config, hover, max_width)
   local pane = tab.active_pane
   local title = pane.title
+  local index = tab.tab_index + 1
 
   -- Om det är en SSH session
-  if title:match("^(%w+@[%w%.]+):") then
+  if title:match('^(%w+@[%w%.%-]+):') then
     return '🌐 ' .. title
   end
 
   -- Om lazygit körs
-  if title:match("lazygit") then
-    return '🔀 ' .. tab.tab_index + 1 .. ': lazygit'
+  if title:match('lazygit') then
+    return '🔀 ' .. index .. ': lazygit'
   end
 
   -- Om vim/nvim körs
-  if title:match("n?vim") then
-    return '📝 ' .. tab.tab_index + 1 .. ': ' .. title
+  if title:match('n?vim') then
+    return '📝 ' .. index .. ': ' .. title
   end
 
-  -- Om kubectl körs
-  if title:match("kubectl") then
-    return '☸️  ' .. tab.tab_index + 1 .. ': k8s'
+  -- Om kubectl eller k9s körs
+  if title:match('kubectl') or title:match('k9s') then
+    return '☸️ ' .. index .. ': ' .. title
   end
 
-  -- Om Ansible körs
-  if title:match("ansible") then
-    return '🤖 ' .. tab.tab_index + 1 .. ': ansible'
+  -- Om ansible körs
+  if title:match('ansible') then
+    return '⚙️ ' .. index .. ': ' .. title
   end
 
-  -- Om du läser loggar (tail, journalctl)
-  if title:match("tail") or title:match("journalctl") then
-    return '📄 ' .. tab.tab_index + 1 .. ': loggar'
+  -- Om docker / lazydocker körs
+  if title:match('docker') then
+    return '🐳 ' .. index .. ': ' .. title
   end
 
-  -- Default: visa tab nummer och process
-  return string.format('%d: %s', tab.tab_index + 1, title)
+  -- Standard för vanlig terminal
+  return '💻 ' .. index .. ': ' .. title
 end)
 
 return config
+
