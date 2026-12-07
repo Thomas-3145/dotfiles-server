@@ -31,17 +31,23 @@ arinit <namn>	skapa en ny roll (ansible-galaxy init)
 ll / la	eza-lista (la = med dolda), visar git-status
 tree [djup]	träd, 2 nivåer som standard
 md <namn>	skapa mapp och gå in i den
+copypath [fil]	kopiera sökvägen till mappen (eller filen)
+mv / cp	frågar innan en befintlig fil skrivs över (\mv / -f = fråga inte)
 z <dir>	hoppa till mapp (zoxide)
 zi	fuzzy-välj mapp (zoxide)
 d	visa senaste mapparna, välj med siffran i listan
+!	.. / ... / - · upp en nivå / två nivåer / tillbaka till förra mappen (utan cd)
 fd <mönster>	hitta filer
 rg <mönster>	sök innehåll
-Ctrl-R / Ctrl-T / Alt-C	fzf: historik / infoga fil / cd till mapp
 
 [Tangentbord]
 !	Ctrl+X, Ctrl+E · redigera kommandoraden i Helix
 !	Ctrl+Q · parkera raden och få tillbaka den vid nästa prompt
 !	Alt+. · hämta sista argumentet från föregående kommando
+!	↑ efter påbörjat kommando · bläddra bara bland kommandon som börjar likadant
+!	Ctrl+R · sök i historiken (fzf) · Alt+C · fuzzy-cd till en undermapp
+!	**<Tab> · fuzzy-välj: hx **  cd **  ssh **  kill ** (ersätter Ctrl+T, som WezTerm tar)
+!	Ctrl+O · kopiera kommandoraden du skriver till urklipp
 !	Ctrl+W · radera ett tecken bakåt (även i Helix insert) · 2x på tom rad stänger skalet
 
 [Helix: egna tangenter]

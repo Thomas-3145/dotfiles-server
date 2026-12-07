@@ -19,7 +19,8 @@ zstyle ':completion:*' cache-path ~/.zsh/cache
 # you-should-use: påminner när du skriver ut ett kommando du har ett alias för.
 # cat/top/nano är medvetna utbyten (bat/btop/micro) — att skriva `bat` ska inte ge tjat.
 YSU_IGNORED_ALIASES=(cat top nano)
-plugins=(git web-search ansible you-should-use zsh-syntax-highlighting)
+plugins=(git web-search ansible copybuffer copypath colored-man-pages command-not-found
+         you-should-use zsh-syntax-highlighting)
 source $ZSH/oh-my-zsh.sh
 
 # =========================================================
@@ -65,6 +66,9 @@ else
 fi
 alias rg="rg --smart-case"
 alias grep="grep --color=auto"
+# Fråga innan en befintlig fil skrivs över. Hoppa över frågan: \mv / \cp eller -f.
+alias mv='mv -i'
+alias cp='cp -i'
 alias cat='bat'
 alias reload="source ~/.zshrc && echo 'Config laddad!'"
 
