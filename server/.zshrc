@@ -16,7 +16,7 @@ zstyle ':completion:*' use-cache on
 zstyle ':completion:*' cache-path ~/.zsh/cache
 
 # Ingen ssh-agent-plugin här: på servern används agent forwarding från din dator.
-plugins=(git zsh-syntax-highlighting)
+plugins=(git web-search ansible zsh-syntax-highlighting)
 source $ZSH/oh-my-zsh.sh
 
 # =========================================================
