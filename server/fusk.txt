@@ -27,7 +27,6 @@ copypath [fil]	kopiera sökvägen till mappen (eller filen)
 mv / cp	frågar innan en befintlig fil skrivs över (\mv / -f = fråga inte)
 z <dir>	hoppa till mapp (zoxide)
 zi	fuzzy-välj mapp (zoxide)
-d	visa senaste mapparna, välj med siffran i listan
 !	.. / ... / - · upp en nivå / två nivåer / tillbaka till förra mappen (utan cd)
 fd <mönster>	hitta filer
 rg <mönster>	sök innehåll
@@ -73,7 +72,6 @@ rg <mönster>	sök innehåll
 [zsh-knep]
 !	^fel^rätt · kör om förra kommandot med fel bytt mot rätt (visas först, Enter kör)
 !	sudo !! · kör om förra kommandot med sudo (visas först, Enter kör)
-!	*(om[1]) · nyaste filen: tail -f *.log(om[1]) · äldsta: *(Om[1])
 
 [Loggar: lnav]
 lnav <fil|mapp>	läs loggar med färg; en mapp slås ihop och sorteras på tid
