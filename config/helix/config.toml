@@ -21,6 +21,8 @@ select = "underline"
 insert = "bar"
 
 [keys.normal]
+# Esc also drops the selection and extra cursors (default: ; and ,)
+esc = ["collapse_selection", "keep_primary_selection"]
 up = "no_op"
 down = "no_op"
 left = "no_op"

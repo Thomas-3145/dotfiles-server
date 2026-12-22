@@ -102,6 +102,9 @@ config.scrollback_lines = 50000
 -- Quick Select-mönster (CTRL+SHIFT+Space) — DevOps-specifik text
 -- Läggs till WezTerms inbyggda mönster (URL:er, sökvägar, hashar) — inget tappas.
 config.quick_select_patterns = {
+  -- Hela sudo-kommandot till radens slut (stannar vid ` och ramtecknet │)
+  '\\bsudo [^`│\\n]*[^`│\\s]',
+
   -- Tidsstämplar, hela på en gång (inbyggda [0-9]{4,} tar annars bara året)
   -- ISO/loggar: 2026-12-07T20:35:52.589Z, 2026-12-07 20:35:52,123
   '[0-9]{4}-[0-9]{2}-[0-9]{2}[T ][0-9]{2}:[0-9]{2}:[0-9]{2}(?:[.,][0-9]+)?(?:Z|[+-][0-9]{2}:?[0-9]{2})?',
@@ -124,6 +127,23 @@ config.quick_select_patterns = {
 -- =========================================================
 -- KNAPPAR
 -- =========================================================
+-- Hoppa mellan prompter. Fullskärmsprogram (micro, hx) får tangenten själva: micro markerar text med den.
+local function scroll_to_prompt(key, direction)
+  return wezterm.action_callback(function(window, pane)
+    local action = pane:is_alt_screen_active() and act.SendKey { key = key, mods = 'SHIFT' }
+      or act.ScrollToPrompt(direction)
+    window:perform_action(action, pane)
+  end)
+end
+
+-- Trippelklick markerar hela kommandots utdata i stället för en rad
+config.mouse_bindings = {
+  {
+    event = { Down = { streak = 3, button = 'Left' } },
+    action = act.SelectTextAtMouseCursor 'SemanticZone',
+  },
+}
+
 config.keys = {
   -- Splitta fönster (vim-riktning: h/j/i/l = vänster/ner/upp/höger)
   { key = 'h', mods = 'ALT', action = act.SplitPane { direction = 'Left' } },
@@ -158,6 +178,10 @@ config.keys = {
 
   -- Rensa skärm + historik
   { key = 'k', mods = 'CTRL|SHIFT', action = act.ClearScrollback 'ScrollbackAndViewport' },
+
+  -- Hoppa till förra / nästa prompt
+  { key = 'UpArrow', mods = 'SHIFT', action = scroll_to_prompt('UpArrow', -1) },
+  { key = 'DownArrow', mods = 'SHIFT', action = scroll_to_prompt('DownArrow', 1) },
 
   -- Öppna sök
   { key = 'f', mods = 'CTRL|SHIFT', action = act.Search { CaseInSensitiveString = '' } },

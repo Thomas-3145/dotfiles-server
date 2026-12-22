@@ -18,14 +18,6 @@ git lg	historikgraf över alla branches
 
 [Ansible]
 a <mönster> -m <modul>	ansible (ad-hoc)
-aplaybook <fil>	ansible-playbook
-ainv --graph	ansible-inventory
-aval <cmd> <fil>	ansible-vault (encrypt / decrypt / edit / view)
-adoc <modul>	ansible-doc
-agal	ansible-galaxy
-aconf	ansible-config
-aver	visa ansible-version
-arinit <namn>	skapa en ny roll (ansible-galaxy init)
 
 [Filer & navigering]
 ll / la	eza-lista (la = med dolda), visar git-status
@@ -52,6 +44,7 @@ rg <mönster>	sök innehåll
 
 [Helix: egna tangenter]
 !	Ctrl+C · i insert: tillbaka till normal-läge (som Esc)
+!	Esc · i normal: släpp markeringen och extra markörer (som ; och ,)
 !	jk (snabbt i insert) · tillbaka till normal-läge
 !	Space m · förhandsvisa markdown med glow i split till höger (kräver WezTerm)
 !	Piltangenter avstängda i normal-läge · använd h j k l

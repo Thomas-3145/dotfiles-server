@@ -19,7 +19,7 @@ zstyle ':completion:*' cache-path ~/.zsh/cache
 # you-should-use: påminner när du skriver ut ett kommando du har ett alias för.
 # cat/top/nano är medvetna utbyten (bat/btop/micro) — att skriva `bat` ska inte ge tjat.
 YSU_IGNORED_ALIASES=(cat top nano)
-plugins=(git web-search ansible copybuffer copypath colored-man-pages command-not-found
+plugins=(web-search copybuffer copypath colored-man-pages command-not-found
          you-should-use zsh-syntax-highlighting)
 source $ZSH/oh-my-zsh.sh
 
@@ -70,6 +70,8 @@ alias grep="grep --color=auto"
 alias mv='mv -i'
 alias cp='cp -i'
 alias cat='bat'
+# Ansible ad-hoc:  a <mönster> -m <modul>
+alias a="ansible"
 alias reload="source ~/.zshrc && echo 'Config laddad!'"
 
 # tree med smart djup: `tree` = 2 nivåer, `tree 3` = 3 nivåer, `tree -L 4` funkar också.
