@@ -47,6 +47,7 @@ rg <mönster>	sök innehåll
 !	jk (snabbt i insert) · tillbaka till normal-läge
 !	Space m · förhandsvisa markdown med glow i split till höger (kräver WezTerm)
 !	Piltangenter avstängda i normal-läge · använd h j k l
+!	Alt+s · dela markeringen till en per rad: x på flera rader, Alt+s, redigera alla samtidigt
 !	Space f visar dolda filer (.git och gitignorerat döljs)
 
 [Helix: buffrar och splits]

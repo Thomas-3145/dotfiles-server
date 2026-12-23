@@ -127,12 +127,11 @@ config.quick_select_patterns = {
 -- =========================================================
 -- KNAPPAR
 -- =========================================================
--- Hoppa mellan prompter. Fullskärmsprogram (micro, hx) får tangenten själva: micro markerar text med den.
-local function scroll_to_prompt(key, direction)
+-- Fullskärmsprogram (hx, micro) får tangenten själva, annars körs action.
+-- Shift+pilar: micro markerar text. Alt+s: hx delar markeringen till en per rad.
+local function unless_fullscreen(key, mods, action)
   return wezterm.action_callback(function(window, pane)
-    local action = pane:is_alt_screen_active() and act.SendKey { key = key, mods = 'SHIFT' }
-      or act.ScrollToPrompt(direction)
-    window:perform_action(action, pane)
+    window:perform_action(pane:is_alt_screen_active() and act.SendKey { key = key, mods = mods } or action, pane)
   end)
 end
 
@@ -180,8 +179,8 @@ config.keys = {
   { key = 'k', mods = 'CTRL|SHIFT', action = act.ClearScrollback 'ScrollbackAndViewport' },
 
   -- Hoppa till förra / nästa prompt
-  { key = 'UpArrow', mods = 'SHIFT', action = scroll_to_prompt('UpArrow', -1) },
-  { key = 'DownArrow', mods = 'SHIFT', action = scroll_to_prompt('DownArrow', 1) },
+  { key = 'UpArrow', mods = 'SHIFT', action = unless_fullscreen('UpArrow', 'SHIFT', act.ScrollToPrompt(-1)) },
+  { key = 'DownArrow', mods = 'SHIFT', action = unless_fullscreen('DownArrow', 'SHIFT', act.ScrollToPrompt(1)) },
 
   -- Öppna sök
   { key = 'f', mods = 'CTRL|SHIFT', action = act.Search { CaseInSensitiveString = '' } },
@@ -216,7 +215,7 @@ if wezterm.hostname() == 'fedora' then
   for _, k in ipairs {
     { key = 'g', mods = 'ALT', action = act.SpawnCommandInNewTab { args = { 'lazygit' } } },
     { key = 'k', mods = 'ALT', action = act.SpawnCommandInNewTab { args = { home .. '/.local/bin/k9s' } } },
-    { key = 's', mods = 'ALT', action = act.SpawnCommandInNewTab { args = { home .. '/.local/bin/lazysql' } } },
+    { key = 's', mods = 'ALT', action = unless_fullscreen('s', 'ALT', act.SpawnCommandInNewTab { args = { home .. '/.local/bin/lazysql' } }) },
     { key = 'd', mods = 'ALT', action = act.SpawnCommandInNewTab { args = { home .. '/.local/bin/lazydocker' } } },
   } do
     table.insert(config.keys, k)

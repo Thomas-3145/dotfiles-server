@@ -6,6 +6,8 @@
 # =========================================================
 # 1. OH-MY-ZSH
 # =========================================================
+# Inga dubbletter vid `reload`: ändrad fpath får oh-my-zsh att bygga om hela completion-cachen.
+typeset -U path fpath
 export ZSH="$HOME/.oh-my-zsh"
 ZSH_THEME="dracula"
 HYPHEN_INSENSITIVE="true"
@@ -190,7 +192,7 @@ gsw() {
     # fzf --height i stället för fzf-tmux: fzf-binären från GitHub har inte med fzf-tmux.
     out=$(git branch --all --no-color | grep -v HEAD \
       | fzf --height 20 +m --print-query \
-          --header="Enter=byt | skriv nytt namn + Enter=skapa") || return 1
+          --header="Enter=byt | skriv nytt namn + Enter=skapa") || (( $? == 1 )) || return 1   # 1 = ingen träff, alltså nytt namn
     [[ -z "$out" ]] && return 1
 
     query=$(echo "$out" | head -1)
